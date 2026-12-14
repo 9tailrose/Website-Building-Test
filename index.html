@@ -513,17 +513,15 @@
   let drawStep = -1;
   const queue = []; // { step, time } for the playhead
 
-  // Example beat (step numbers start at 1)
+  // Example beat: classic hip-hop "boom bap" (step numbers start at 1)
   const DEMO = {
-    0: [1, 4, 9, 11],                 // Kick
-    1: [5, 13],                       // Snare
-    2: [13],                          // Clap
-    3: [1, 3, 5, 7, 9, 11, 13],       // Closed hat
-    4: [15],                          // Open hat
-    5: [1, 11],                       // 808
-    7: [8, 16],                       // Rim
-    8: [3, 7, 11, 15],                // Shaker
+    0: [1, 8, 11],                        // Kick: "boom"
+    1: [5, 13],                           // Snare: "bap" on beats 2 and 4
+    2: [13],                              // Clap: layered on the last snare
+    3: [1, 3, 5, 7, 9, 11, 13, 15],       // Closed hat: steady 8th notes
+    7: [16],                              // Rim: small pickup into the next bar
   };
+  volume[3] = 0.55; // softer hi-hats, so the kick and snare lead
   Object.entries(DEMO).forEach(([row, steps]) => steps.forEach(s => pattern[row][s - 1] = true));
 
   function applyTrackGain(i) {
