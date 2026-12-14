@@ -274,8 +274,8 @@
     <button class="btn stop" id="stop">&#9632; Stop</button>
     <button class="btn clear" id="clear">Clear</button>
     <label class="bpm">BPM
-      <input type="range" id="bpm" min="60" max="180" value="120">
-      <output id="bpmOut">120</output>
+      <input type="range" id="bpm" min="60" max="180" value="90">
+      <output id="bpmOut">90</output>
     </label>
     <div class="hint">Press the space bar to play or stop. Tap a box to turn a step on or off.</div>
   </div>
@@ -505,7 +505,7 @@
   const pattern = SOUNDS.map(() => new Array(STEPS).fill(false));
   const volume = SOUNDS.map(() => 0.8);
   const muted = SOUNDS.map(() => false);
-  let bpm = 120;
+  let bpm = 90;
   let isPlaying = false;
   let nextStep = 0;
   let nextTime = 0;
